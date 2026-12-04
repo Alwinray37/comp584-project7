@@ -13,9 +13,7 @@ let groupCount = groups.map(group => {
 
     for(let member of members){
         for(let letter of member){
-            if(!questions.has(letter)){
-                questions.add(letter);
-            }
+            questions.add(letter); // this auto removes duplicates
         }
     }
     // map collects one count per group.
