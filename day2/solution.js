@@ -13,7 +13,7 @@ const input = fs.readFileSync("input.txt", "utf8");
 
 // How many passwords are valid according to their policies?
 
-// split the input 
+// Parse each line into three pieces: the two policy numbers, the letter with its colon, and the password.
 let data = input.trim().split("\n");
 data = data.map(el => el.split(" "));
 // console.log(data);
@@ -37,13 +37,11 @@ for(const el of data){
     let letter = el[1].slice(0, -1);
     // console.log(letter);
 
-    // for each letter in the password part of array, 
-    // count the amount of times the letter appears in the password
-    // check if the count is witihn range
-    // if true, then incrememnt validCount variable
+    // Count occurrences of the policy letter in the password.
     for(let passLetter of el[2]){
         if(passLetter == letter){count ++;}
     }
+    // Both bounds are inclusive. A matching count makes this password valid.
     if(count <= ruleMax && count >= ruleMin){
         // console.log("valid", el);
         validCount++;
@@ -70,7 +68,8 @@ let validPt2 = 0;
 */
 for(const arr of data){
     let positions = arr[0].split("-");
-    let p1 = Number(positions[0]) - 1; // subtracting since index 0 means char 1
+    // Convert both policy positions from one-based numbering to zero-based indexes.
+    let p1 = Number(positions[0]) - 1;
     let p2 = Number(positions[1]) - 1;
     // console.log(positions, p1, p2);
 
@@ -81,7 +80,7 @@ for(const arr of data){
     if(letter == pass[p1] && letter == pass[p2]){
         continue;
     }
-    // if either password char at the indexes equal the letter, increment counter
+    // Two matches were already skipped, so either match here means exactly one.
     if(letter == pass[p1] || letter == pass[p2]){
         validPt2++;
         // console.log(p1, p2, letter, pass);

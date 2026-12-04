@@ -1,14 +1,12 @@
-// given the list of numbers, find the two that add to 2020 and multiple them
-// return the product 
+// Day 1: Find the entries that add to 2020 and report their product.
 
 const fs = require("fs");
 const input = fs.readFileSync("input.txt", "utf8");
 
-// input is currently string, convert to array of nums
-// remoivng white space, split the string to an array, and convert to number
+// Trim the input, split it into lines, and convert each expense to a number.
 const data = input.trim().split("\n").map(Number);
 
-// creating a hash set for fast lookup
+// Look up complements among earlier entries before recording the current one.
 const seen = new Set();
 
 for(let num of data){
@@ -25,14 +23,17 @@ for(let num of data){
     seen.add(num);
 }
 
+// Start the three-entry search with an empty set of earlier expenses.
 seen.clear();
 console.log("Part two");
 // part two, find 3 numbers that add to 2020, return their product. 
 
 for (let num of data){
+    // Once we choose num, the other two entries must add up to comp.
     let comp = 2020-num;
     
     for (let a of seen){
+        // After choosing a, compB is the remaining amount needed to reach 2020.
         let compB = comp - a; 
 
         if(seen.has(compB)){
