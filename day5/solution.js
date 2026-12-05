@@ -3,6 +3,8 @@
 const fs = require('fs');
 const input = fs.readFileSync("input.txt", 'utf8');
 
+// Part 1
+// Decode each boarding pass and find the highest seat ID.
 let highestSeatId = 0;
 // Store the occupied IDs during decoding so Part 2 can look up missing seats.
 let seats = new Set();
@@ -58,7 +60,8 @@ function calcMid(low, high){
 
 console.log("Part 1: Highest Seat ID:", highestSeatId);
 
-// Part 2 -------------------------------
+// Part 2
+// Find the missing seat whose neighboring IDs are both occupied.
 let mySeat =0;
 // Search for an empty ID between two occupied IDs. Missing seats at the ends fail this check.
 for(let i = 0; i < highestSeatId; i++){

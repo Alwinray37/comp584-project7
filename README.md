@@ -1,5 +1,9 @@
 # Project 7 - Advent of code
 
+## Progress
+
+![Advent of Code 2020 calendar showing 16 stars for Days 1–8](./Screenshot%202026-12-04%20at%204.23.58%E2%80%AFPM.png)
+
 ## Instructions
 Complete the first 10 days of the 2020 Advent of CodeLinks to an external site. challenges using Node.js
 
@@ -13,7 +17,7 @@ Submit the URL to your public GitHub repository containing all solution files (e
 
 ## Built-in methods and functions
 
-### Universal (Days 1–5)
+### Universal (Days 1–8)
 
 | API | Use in the solution | Documentation |
 | --- | --- | --- |
@@ -23,6 +27,9 @@ Submit the URL to your public GitHub repository containing all solution files (e
 | `String.prototype.split()` | Divides the input into lines, records, or fields. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) |
 
 ### Day 1
+
+- **Part 1** — Find two expenses that sum to 2020 and multiply them.
+- **Part 2** — Find three expenses that sum to 2020 and multiply them.
 
 | API | Use in the solution | Documentation |
 | --- | --- | --- |
@@ -36,6 +43,9 @@ Submit the URL to your public GitHub repository containing all solution files (e
 
 ### Day 2
 
+- **Part 1** — Count passwords whose policy letter occurs within the allowed range.
+- **Part 2** — Count passwords with the policy letter at exactly one of the two specified positions.
+
 | API | Use in the solution | Documentation |
 | --- | --- | --- |
 | `String.prototype.trim()` | Removes whitespace around the password records. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) |
@@ -45,11 +55,17 @@ Submit the URL to your public GitHub repository containing all solution files (e
 
 ### Day 3
 
+- **Part 1** — Count trees along the right-three, down-one slope.
+- **Part 2** — Multiply the tree counts from the five specified slopes.
+
 | API | Use in the solution | Documentation |
 | --- | --- | --- |
 | `Array.prototype.slice()` | Skips the first row of the terrain map. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice) |
 
 ### Day 4
+
+- **Part 1** — Count passports that have all seven required fields.
+- **Part 2** — Count passports whose seven required fields also pass their validation rules.
 
 | API | Use in the solution | Documentation |
 | --- | --- | --- |
@@ -65,6 +81,9 @@ Submit the URL to your public GitHub repository containing all solution files (e
 
 ### Day 5
 
+- **Part 1** — Find the highest seat ID.
+- **Part 2** — Find the missing seat ID whose two neighbors are occupied.
+
 | API | Use in the solution | Documentation |
 | --- | --- | --- |
 | `String.prototype.trim()` | Removes whitespace around the boarding passes. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) |
@@ -74,3 +93,55 @@ Submit the URL to your public GitHub repository containing all solution files (e
 | `new Set()` | Creates a set of occupied seat IDs. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set) |
 | `Set.prototype.add()` | Records each decoded seat ID. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add) |
 | `Set.prototype.has()` | Checks whether a seat ID or its neighbors appear in the input. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has) |
+
+### Day 6
+
+- **Part 1** — Sum the number of questions that anyone answered yes to in each group.
+- **Part 2** — Sum the number of questions that everyone answered yes to in each group.
+
+| API | Use in the solution | Documentation |
+| --- | --- | --- |
+| `String.prototype.trim()` | Removes whitespace around the answer sheet. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) |
+| `String.prototype.includes()` | Checks whether a person answered yes to a question. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes) |
+| `Array.prototype.map()` | Produces one count per group. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) |
+| `Array.prototype.reduce()` | Adds the group counts together. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) |
+| `new Set()` | Creates a collection of unique yes answers. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set) |
+| `Set.prototype.add()` | Records a question in the group’s answer set. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add) |
+
+### Day 7
+
+- **Part 1** — Count the colors that can contain a shiny gold bag, directly or through other bags.
+- **Part 2** — Count all individual bags inside one shiny gold bag, including nested bags.
+
+| API | Use in the solution | Documentation |
+| --- | --- | --- |
+| `String.prototype.trim()` | Removes whitespace around the rules. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) |
+| `String.prototype.replaceAll()` | Normalizes Windows line endings before splitting the rules. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) |
+| `Array.prototype.map()` | Splits each rule into its outer color and contents. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) |
+| `Array.prototype.slice()` | Keeps the words that form an inner bag color. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice) |
+| `Array.prototype.join()` | Joins those words into one color name. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) |
+| `Array.prototype.push()` | Appends bag relationships and adds colors to the pending stack. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) |
+| `Array.prototype.pop()` | Takes the latest pending color from the stack. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) |
+| `Number()` | Converts the quantity of an inner bag to a number. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number) |
+| `new Map()` | Creates lookups for containment and computed totals. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map) |
+| `Map.prototype.has()` | Checks whether a parent list or computed total exists. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/has) |
+| `Map.prototype.get()` | Reads a color’s relationships or cached total. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get) |
+| `Map.prototype.set()` | Stores bag relationships and computed totals. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) |
+| `new Set()` | Tracks outer colors that can contain shiny gold. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set) |
+| `Set.prototype.has()` | Checks whether an outer color has already been found. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has) |
+| `Set.prototype.add()` | Records each newly found outer color. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add) |
+
+### Day 8
+
+- **Part 1** — Report the accumulator just before an instruction repeats.
+- **Part 2** — Swap one `jmp` or `nop` and report the accumulator when the repaired program terminates.
+
+| API | Use in the solution | Documentation |
+| --- | --- | --- |
+| `String.prototype.trim()` | Removes whitespace around the boot code. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim) |
+| `String.prototype.replaceAll()` | Normalizes Windows line endings before splitting the instructions. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) |
+| `Array.prototype.map()` | Parses each line as an operation and argument. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) |
+| `Number()` | Converts a signed argument from text to a number. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number) |
+| `new Set()` | Creates a fresh set of visited indexes for each run. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set) |
+| `Set.prototype.has()` | Detects when an instruction index would be visited again. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has) |
+| `Set.prototype.add()` | Records the index of an instruction before executing it. | [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add) |

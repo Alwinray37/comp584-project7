@@ -6,6 +6,8 @@ const input = fs.readFileSync("input.txt", "utf8");
 // Trim the input, split it into lines, and convert each expense to a number.
 const data = input.trim().split("\n").map(Number);
 
+// Part 1
+// Find two expenses that add to 2020 and report their product.
 // Look up complements among earlier entries before recording the current one.
 const seen = new Set();
 
@@ -23,10 +25,11 @@ for(let num of data){
     seen.add(num);
 }
 
+// Part 2
+// Find three expenses that add to 2020 and report their product.
 // Start the three-entry search with an empty set of earlier expenses.
 seen.clear();
 console.log("Part two");
-// part two, find 3 numbers that add to 2020, return their product. 
 
 for (let num of data){
     // Once we choose num, the other two entries must add up to comp.

@@ -5,7 +5,8 @@ const input = fs.readFileSync('input.txt', 'utf8');
 const groups = input.trim().split("\n\n");
 console.log(groups[0]);
 
-// Part 1 counts questions that at least one person in the group answered yes to.
+// Part 1
+// For each group, count questions that anyone answered yes to, then sum those counts.
 let groupCount = groups.map(group => {
     const members = group.split('\n');
     // A set gives each question one entry, even when several members answer yes.
@@ -24,7 +25,8 @@ let groupCount = groups.map(group => {
 let sum = groupCount.reduce((total, count) => total + count, 0);
 console.log("part 1:", sum);
 
-// Part 2 counts questions that every person in the group answered yes to.
+// Part 2
+// For each group, count questions that everyone answered yes to, then sum those counts.
 let qs = 'abcdefghijklmnopqrstuvwxyz';
 groupCount = groups.map(group => {
     const members = group.split('\n');

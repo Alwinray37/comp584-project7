@@ -18,7 +18,8 @@ let data = input.trim().split("\n");
 data = data.map(el => el.split(" "));
 // console.log(data);
 
-// final answer, number of valid passwords in the input file
+// Part 1
+// Count passwords whose policy letter appears within the allowed range.
 let validCount = 0;
 
 // for each set in data, check if its valid 
@@ -49,7 +50,8 @@ for(const el of data){
 }
 console.log("part one", validCount);
 
-// part two --------------------------------------
+// Part 2
+// Count passwords whose policy letter appears at exactly one of the two specified positions.
 // Each policy actually describes two positions in the password, where 1 means the first character, 2 means the second character, and so on. (Be careful; Toboggan Corporate Policies have no concept of "index zero"!) Exactly one of these positions must contain the given letter. Other occurrences of the letter are irrelevant for the purposes of policy enforcement.
 
 // Given the same example list from above:

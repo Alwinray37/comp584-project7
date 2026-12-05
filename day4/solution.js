@@ -15,6 +15,8 @@ const input = fs.readFileSync(`input.txt`, 'utf8');
 // A blank line marks the end of a passport. A single line break can occur within one.
 const data = input.trim().split('\n\n');
 
+// Part 1
+// Count passports with all seven required fields. The cid field is optional.
 let part1 = () =>{
     let validPassports = 0;
 
@@ -38,7 +40,8 @@ let part1 = () =>{
 }
 console.log("Part 1 ans:", part1());
 
-// Part 2 ------------------------------------------------------------
+// Part 2
+// Count passports where all seven required fields are present and pass their validation rules.
 
 // each other field has strict rules about what values are valid for automatic validation:
 
