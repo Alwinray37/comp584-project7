@@ -1,8 +1,5 @@
-# Project 7 - Advent of code
-
-## Progress
-
-![Advent of Code 2020 calendar showing 16 stars for Days 1–8](./Screenshot%202026-12-04%20at%204.23.58%E2%80%AFPM.png)
+# Project 7 - Advent of code 2020
+https://adventofcode.com/2020 
 
 ## Instructions
 Complete the first 10 days of the 2020 Advent of CodeLinks to an external site. challenges using Node.js

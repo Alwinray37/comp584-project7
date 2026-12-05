@@ -1,4 +1,5 @@
 // Day 5: Binary Boarding
+// sample input : BFBBFBFRRR
 
 const fs = require('fs');
 const input = fs.readFileSync("input.txt", 'utf8');
@@ -8,6 +9,7 @@ const input = fs.readFileSync("input.txt", 'utf8');
 
 let highestSeatId = 0; // varaible to save the highest seat ID, will be compared to each seatId later
 // Store the Seat IDs during decoding so Part 2 can look up missing seats.
+// set is a js collection that stores unique values 
 let seats = new Set();
 
 // Use the first seven letters to find the row (0–127). 
